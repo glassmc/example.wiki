@@ -1,4 +1,5 @@
 
+
 # Overview
 
 ## The Basics
@@ -18,7 +19,7 @@ It is recommended to get started by forking the [example](https://github.com/gla
 ### Project Layout
 This is the more complex part of creating a shard.
 
- - **exec directory:** This is the gradle project where the shard gets compiled to be ran, or to be packaged into a jar file.
+Important Things:
  - **impl directory(s):** This is where optional implementations are stored.
 
 ### Shard Layout
@@ -76,3 +77,4 @@ The Glass loader only contains basic systems that allow for shards to be loaded 
  - **APIs:** Used to expose methods of a specific shards to others that might want to implement. To register one just call `GlassLoader#registerAPI(Object api)`. Then other shards will be able to access and reference it through `GlassLoader#getAPI(Class<?> apiClass)`.
  - **Interfaces:** Used to pass information from implementation to the parent. For example, getting the current biome of the current world. A specific version implementation can override the implementation and provide methods for retrieving it. To register an interface just call `GlassLoader#registerInterface(Class<?> interfaceClass, Object implementation)`. Then the parent would be able to access it through `GlassLoader.getInterface(Class<?> interfaceClass)`.
  - **Transformers:** Used to make edits to minecraft's code at runtime, to implement a shard. To register one use `GlassLoader#registerTransformer(Class<? extends Transformer> transformerClass)`. The transformer will get access to the classes that are being loaded and will be able to modify them.
+
