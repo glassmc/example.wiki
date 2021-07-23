@@ -60,7 +60,7 @@ The first resource we need to add is the `shard.meta` files, which is a simple f
 
 If you ran it at this stage, the game would crash, as we have told the loader where to look for our shard, but not actually put our shard there. Let's fix that by creating an `info.toml` in the `glass/example` directory in resources. *(The directory name should be the same as your shard id)*
 Basic info.toml:
-```json
+```toml
 id = "example"  
 version = "0.1.0"
 ```
@@ -83,7 +83,7 @@ public class ExampleInitializeListener implements Listener {
 }
 ```
 Now we need to actually register the class as a listener, which we can do by adding this at the end of our info.toml file:
-```json
+```toml
 [listeners]  
 initialize = [  
     "com.github.glassmc.example.ExampleInitializeListener"  
@@ -93,8 +93,8 @@ This above is registering our listener with the `initialize` hook, which is ran 
 
 ## Environment Specification
 A shard's environment specification is like its dependencies, the shard has to be in a specific environment to run correctly, which can be specified. Here is a basic example of how this can be put in action:
-```json
-// the rest of the shardinfo
+```toml
+# the rest of the shardinfo
 [environment]  
     [environment.has]  
     client = "*"
@@ -102,7 +102,7 @@ A shard's environment specification is like its dependencies, the shard has to b
 In this example, we are specifying that the shard will only run on the client, which will be important because glass also supports server modding. If this shard was added to the server it would simply not load because it's requested environment is not satisfied.
 
 This is another way of achieving the same result. *(although the first method is preferred)*
-```json
+```toml
 [environment]  
     [environment.lacks]  
     server = "*"
